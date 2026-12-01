@@ -36,6 +36,7 @@ static float          s_auto_force    = 0.0f;   // кН для AUTO екрана
 static float          s_auto_target   = FORCE_DEFAULT_KN;
 static float          s_auto_error    = 0.0f;   // кН
 static bool           s_dirty         = true;
+static bool           s_loadcell_ok   = true;   // false → "NO HX711" замість сили
 static uint8_t        s_menu_item     = 0;
 static uint8_t        s_preset_item   = 0;  // поточна позиція у списку пресетів
 static int8_t         s_active_preset = -1; // обраний пресет (-1 = немає)
@@ -156,8 +157,12 @@ static void build_screen_main(void)
     make_line_padded(s_new_buf[0], tmp);
 
     // Рядок 1: поточне і задане зусилля
-    snprintf(tmp, sizeof(tmp), "F:%5.2f kN  T:%5.2f",
-             (double)s_force, (double)s_target);
+    if (s_loadcell_ok) {
+        snprintf(tmp, sizeof(tmp), "F:%5.2f kN  T:%5.2f",
+                 (double)s_force, (double)s_target);
+    } else {
+        snprintf(tmp, sizeof(tmp), "F:NO HX711  T:%5.2f", (double)s_target);
+    }
     make_line_padded(s_new_buf[1], tmp);
 
     // Рядок 2: поточний / заданий кут
@@ -409,6 +414,14 @@ void display_set_force(float current_kN, float target_kN)
     if (s_force != current_kN || s_target != target_kN) {
         s_force  = current_kN;
         s_target = target_kN;
+        if (s_screen == SCREEN_MAIN) s_dirty = true;
+    }
+}
+
+void display_set_loadcell_ok(bool ok)
+{
+    if (s_loadcell_ok != ok) {
+        s_loadcell_ok = ok;
         if (s_screen == SCREEN_MAIN) s_dirty = true;
     }
 }

@@ -1,3 +1,4 @@
+#ifndef HX711_TEST  /* діагностична прошивка: див. hx711_test.c */
 /* USER CODE BEGIN Header */
 /**
   ******************************************************************************
@@ -610,6 +611,7 @@ int main(void)
       if ((HAL_GetTick() - s_display_tick) >= 100U) {
         s_display_tick = HAL_GetTick();
         display_set_force(loadcell_get_kN(), s_target_kg / KN_TO_KG);
+        display_set_loadcell_ok(!loadcell_has_error());
         display_set_angle(torque_angle_get_deg(),
                           torque_angle_get_target(),
                           torque_angle_is_reached());
@@ -900,3 +902,5 @@ void assert_failed(uint8_t *file, uint32_t line)
   /* USER CODE END 6 */
 }
 #endif /* USE_FULL_ASSERT */
+
+#endif /* HX711_TEST */

@@ -37,9 +37,11 @@ BUILD_DIR = build
 # C sources
 C_SOURCES =  \
 Core/Src/adc_shared.c \
+Core/Src/buzzer.c \
 Core/Src/calibration.c \
 Core/Src/display.c \
 Core/Src/gpio.c \
+Core/Src/hx711_test.c \
 Core/Src/i2c.c \
 Core/Src/input.c \
 Core/Src/loadcell.c \
@@ -127,6 +129,13 @@ AS_DEFS =
 C_DEFS =  \
 -DUSE_HAL_DRIVER \
 -DSTM32F411xE
+
+# Діагностична прошивка HX711: make HX711_TEST=1
+ifdef HX711_TEST
+C_DEFS += -DHX711_TEST
+TARGET = HX711_test
+BUILD_DIR = build_hxtest
+endif
 
 
 # AS includes

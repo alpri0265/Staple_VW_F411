@@ -35,6 +35,8 @@ void          display_set_screen(DisplayScreen s);
 DisplayScreen display_get_screen(void);
 // current та target передаються в кН
 void          display_set_force(float current_kN, float target_kN);
+// false = HX711 не відповідає (DOUT не падає в LOW) → на головному екрані "NO HX711"
+void          display_set_loadcell_ok(bool ok);
 void          display_set_angle(float current_deg, float target_deg, bool reached);
 void          display_set_motion_mode(DisplayMotionMode mode);
 void          display_set_motion_speed(uint16_t speed_steps);
